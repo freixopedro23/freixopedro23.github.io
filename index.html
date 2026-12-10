@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedro Freixo | Dados, Pagamentos e Risco</title>
+<meta name="description" content="Portfólio de Pedro Freixo: projetos de dados em pagamentos, risco de crédito e operações. SQL, Python, Power BI.">
+<meta property="og:title" content="Pedro Freixo | Dados, Pagamentos e Risco">
+<meta property="og:description" content="Projetos de dados em pagamentos, risco de crédito e operações. SQL, Python, Power BI.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://freixopedro23.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f5f1;
+    --paper: #ffffff;
+    --ink: #16181d;
+    --muted: #5d6270;
+    --line: #e2e0d8;
+    --accent: #0f6b5c;
+    --accent-soft: #e3f0ec;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* idioma: o conteúdo dos dois idiomas fica no HTML; só um aparece */
+  body.lang-pt [lang="en"] { display: none !important; }
+  body.lang-en [lang="pt"] { display: none !important; }
+
+  /* topo */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(246, 245, 241, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { font-family: var(--mono); font-weight: 500; font-size: 15px; color: var(--ink); }
+  .nav ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; align-items: center; }
+  .nav ul a { color: var(--muted); font-size: 15px; }
+  .nav ul a:hover { color: var(--ink); text-decoration: none; }
+  .lang-toggle {
+    display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden;
+    font-family: var(--mono); font-size: 13px;
+  }
+  .lang-toggle button {
+    border: 0; background: transparent; padding: 4px 10px; cursor: pointer; color: var(--muted);
+    font: inherit;
+  }
+  .lang-toggle button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+  /* abertura */
+  .hero { padding: 88px 0 64px; }
+  .eyebrow {
+    font-family: var(--mono); font-size: 14px; color: var(--accent);
+    letter-spacing: 0.02em; margin: 0 0 18px;
+  }
+  .hero h1 {
+    font-size: clamp(34px, 5.2vw, 56px); line-height: 1.08; letter-spacing: -0.02em;
+    margin: 0 0 24px; max-width: 16em; font-weight: 700;
+  }
+  .hero p.lead { font-size: 19px; color: var(--muted); max-width: 40em; margin: 0 0 32px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 11px 20px; border-radius: 8px; font-weight: 500; font-size: 15px;
+    border: 1px solid var(--ink);
+  }
+  .btn.primary { background: var(--ink); color: #fff; }
+  .btn.ghost { color: var(--ink); }
+  .btn:hover { text-decoration: none; opacity: 0.88; }
+
+  .facts {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+    background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+    margin-top: 56px;
+  }
+  .fact { background: var(--paper); padding: 20px 22px; }
+  .fact b { display: block; font-family: var(--mono); font-size: 22px; font-weight: 500; }
+  .fact span { font-size: 14px; color: var(--muted); }
+
+  /* seções */
+  section { padding: 72px 0; border-top: 1px solid var(--line); }
+  .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 36px; }
+  .sec-head .num { font-family: var(--mono); font-size: 14px; color: var(--accent); }
+  .sec-head h2 { font-size: 28px; margin: 0; letter-spacing: -0.01em; }
+
+  /* estudos de caso */
+  .case {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+    padding: 36px; margin-bottom: 24px;
+  }
+  .case-top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+  .case h3 { font-size: 23px; margin: 0; letter-spacing: -0.01em; }
+  .badge {
+    font-family: var(--mono); font-size: 12px; background: var(--accent-soft); color: var(--accent);
+    padding: 4px 10px; border-radius: 999px; white-space: nowrap; align-self: flex-start;
+  }
+  .case .ctx { color: var(--muted); font-size: 15px; margin: 0 0 24px; }
+  .case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .case-grid h4 {
+    font-family: var(--mono); font-size: 12px; font-weight: 500; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--muted); margin: 0 0 8px;
+  }
+  .case-grid p, .case-grid ul { margin: 0; font-size: 15.5px; }
+  .case-grid ul { padding-left: 18px; }
+  .case-grid li { margin-bottom: 4px; }
+  .metrics { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0 0; }
+  .metric {
+    border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; min-width: 150px;
+  }
+  .metric b { display: block; font-family: var(--mono); font-size: 20px; font-weight: 500; color: var(--accent); }
+  .metric span { font-size: 13px; color: var(--muted); }
+  .case-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line);
+  }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag {
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px;
+  }
+  .repo { font-family: var(--mono); font-size: 14px; }
+
+  .more { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 26px;
+    display: flex; flex-direction: column;
+  }
+  .card h3 { font-size: 19px; margin: 0 0 6px; }
+  .card p { font-size: 15.5px; color: var(--muted); margin: 0 0 18px; flex: 1; }
+
+  /* sobre */
+  .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; }
+  .about p { margin: 0 0 16px; }
+  .skills { display: grid; gap: 18px; }
+  .skills h4 {
+    font-family: var(--mono); font-size: 12px; font-weight: 500; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--muted); margin: 0 0 6px;
+  }
+  .skills p { margin: 0; font-size: 15.5px; }
+  .edu { list-style: none; padding: 0; margin: 24px 0 0; }
+  .edu li { padding: 12px 0; border-top: 1px solid var(--line); font-size: 15.5px; }
+  .edu li span { display: block; color: var(--muted); font-size: 14px; }
+
+  /* contato */
+  .contact-links { display: flex; gap: 12px; flex-wrap: wrap; }
+  .contact-links a {
+    font-family: var(--mono); font-size: 15px; background: var(--paper);
+    border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; color: var(--ink);
+  }
+  .contact-links a:hover { border-color: var(--ink); text-decoration: none; }
+
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 820px) {
+    .nav ul li.link { display: none; }
+    .facts { grid-template-columns: repeat(2, 1fr); }
+    .case { padding: 26px; }
+    .case-grid, .more, .about { grid-template-columns: 1fr; gap: 22px; }
+    .hero { padding: 56px 0 40px; }
+  }
+</style>
+</head>
+<body class="lang-pt">
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">pedro.freixo</a>
+    <ul>
+      <li class="link"><a href="#projetos"><span lang="pt">Projetos</span><span lang="en">Projects</span></a></li>
+      <li class="link"><a href="#sobre"><span lang="pt">Sobre</span><span lang="en">About</span></a></li>
+      <li class="link"><a href="#contato"><span lang="pt">Contato</span><span lang="en">Contact</span></a></li>
+      <li>
+        <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+          <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <p class="eyebrow">
+      <span lang="pt">Dados · Pagamentos · Risco</span>
+      <span lang="en">Data · Payments · Risk</span>
+    </p>
+    <h1>
+      <span lang="pt">Opero pagamentos de verdade e uso dados para entender o que está acontecendo neles.</span>
+      <span lang="en">I run real payment operations and use data to understand what is happening in them.</span>
+    </h1>
+    <p class="lead">
+      <span lang="pt">Sou Pedro Freixo. Trabalho com operações de pagamentos desde 2022 e com KYC desde 2026, hoje liderando um time de Payments &amp; KYC. Curso Data Science na FIAP e construo projetos de conciliação, risco de crédito e análise operacional com SQL, Python e Power BI.</span>
+      <span lang="en">I'm Pedro Freixo. I've worked in payment operations since 2022 and in KYC since 2026, and I currently lead a Payments &amp; KYC team. I study Data Science at FIAP and build projects on reconciliation, credit risk and operational analytics with SQL, Python and Power BI.</span>
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#projetos"><span lang="pt">Ver projetos</span><span lang="en">See projects</span></a>
+      <a class="btn ghost" href="https://github.com/freixopedro23" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/pedro-freixo-71b7ab212" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><b>2022</b><span lang="pt">em operações de pagamentos</span><span lang="en">in payment operations</span></div>
+      <div class="fact"><b>Top 6</b><span lang="pt">entre 30+ no desafio FIAP &amp; Núclea</span><span lang="en">of 30+ in the FIAP &amp; Núclea challenge</span></div>
+      <div class="fact"><b>2,2M+</b><span lang="pt">empréstimos modelados em PySpark</span><span lang="en">loans modeled in PySpark</span></div>
+      <div class="fact"><b>C2</b><span lang="pt">inglês fluente</span><span lang="en">English proficiency</span></div>
+    </div>
+  </div>
+
+  <!-- PROJETOS -->
+  <section id="projetos">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">01</span>
+        <h2><span lang="pt">Projetos em destaque</span><span lang="en">Featured projects</span></h2>
+      </div>
+
+      <!-- Conciliação -->
+      <article class="case">
+        <div class="case-top">
+          <h3><span lang="pt">Conciliação de pagamentos com SQL</span><span lang="en">Payment reconciliation with SQL</span></h3>
+          <span class="badge"><span lang="pt">Projeto individual · 2026</span><span lang="en">Solo project · 2026</span></span>
+        </div>
+        <p class="ctx">
+          <span lang="pt">Pipeline em Python e PostgreSQL · dados sintéticos</span>
+          <span lang="en">Python and PostgreSQL pipeline · synthetic data</span>
+        </p>
+        <div class="case-grid">
+          <div>
+            <h4><span lang="pt">Problema</span><span lang="en">Problem</span></h4>
+            <p>
+              <span lang="pt">A pergunta de todo fechamento de mês: o que o sistema interno registrou bate com o que os provedores de pagamento liquidaram? São 6.000 transações e os extratos de dois provedores fictícios, cada um com seu layout.</span>
+              <span lang="en">The question behind every month-end close: does what the internal system recorded match what the payment providers settled? 6,000 transactions and the statements of two fictional providers, each with its own layout.</span>
+            </p>
+          </div>
+          <div>
+            <h4><span lang="pt">O que fiz</span><span lang="en">What I built</span></h4>
+            <ul lang="pt">
+              <li>Pipeline das tabelas brutas ao relatório, rodando com um comando</li>
+              <li>Casamento das bases com CTEs e window functions (ROW_NUMBER, LAG, SUM OVER)</li>
+              <li>Relatório por categoria, com impacto em reais e quem precisa agir</li>
+            </ul>
+            <ul lang="en">
+              <li>Pipeline from raw tables to report, run with a single command</li>
+              <li>Matching with CTEs and window functions (ROW_NUMBER, LAG, SUM OVER)</li>
+              <li>Report by category, with impact in BRL and who needs to act</li>
+            </ul>
+          </div>
+          <div>
+            <h4><span lang="pt">O que aprendi</span><span lang="en">What I learned</span></h4>
+            <p>
+              <span lang="pt">Boa parte do trabalho foi não gerar falso alarme: liquidações no mês seguinte, diferenças de R$ 0,01, fuso horário, estornos e valores com ponto de milhar.</span>
+              <span lang="en">Much of the work was avoiding false alarms: next-month settlements, R$ 0.01 rounding gaps, time zones, refunds and thousand separators.</span>
+            </p>
+          </div>
+        </div>
+        <div class="metrics">
+          <div class="metric"><b>125</b><span lang="pt">divergências em 8 categorias</span><span lang="en">discrepancies in 8 categories</span></div>
+          <div class="metric"><b>R$ 21,3 mil</b><span lang="pt">de impacto identificado</span><span lang="en">impact identified</span></div>
+          <div class="metric"><b>100%</b><span lang="pt">precisão e recall, inclusive numa massa nova</span><span lang="en">precision and recall, also on a new dataset</span></div>
+        </div>
+        <div class="case-foot">
+          <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">Python</span><span class="tag">CTEs</span><span class="tag">Window functions</span></div>
+          <a class="repo" href="https://github.com/freixopedro23/projeto1-conciliacao" target="_blank" rel="noopener">github.com/freixopedro23/projeto1-conciliacao →</a>
+        </div>
+      </article>
+
+      <!-- Bússola -->
+      <article class="case">
+        <div class="case-top">
+          <h3><span lang="pt">Bússola de FIDCs</span><span lang="en">Bússola de FIDCs (receivables funds)</span></h3>
+          <span class="badge">FIAP &amp; Núclea · Data Science Challenge 2025</span>
+        </div>
+        <p class="ctx">
+          <span lang="pt">Projeto em equipe · eleito entre os 6 melhores de mais de 30</span>
+          <span lang="en">Team project · ranked among the top 6 of 30+</span>
+        </p>
+        <div class="case-grid">
+          <div>
+            <h4><span lang="pt">Problema</span><span lang="en">Problem</span></h4>
+            <p>
+              <span lang="pt">Estimar o risco de atraso dos sacados que compõem as carteiras de fundos de recebíveis (FIDCs) e entregar isso em painéis para a análise de crédito.</span>
+              <span lang="en">Estimate the late-payment risk of the debtors behind receivables funds (FIDCs) and deliver it in dashboards for credit analysis.</span>
+            </p>
+          </div>
+          <div>
+            <h4><span lang="pt">Minha parte</span><span lang="en">My part</span></h4>
+            <ul lang="pt">
+              <li>Pipeline em Python: coleta, limpeza e integração de dados estruturados e de APIs</li>
+              <li>Camada SQL no Oracle com modelo estrela</li>
+              <li>Modelos de machine learning de probabilidade de atraso</li>
+            </ul>
+            <ul lang="en">
+              <li>Python pipeline: collecting, cleaning and joining structured and API data</li>
+              <li>SQL layer in Oracle with a star schema</li>
+              <li>Machine learning models for late-payment probability</li>
+            </ul>
+          </div>
+          <div>
+            <h4><span lang="pt">Resultado</span><span lang="en">Outcome</span></h4>
+            <p>
+              <span lang="pt">Os modelos alimentam dashboards em Power BI. O projeto ficou entre os 6 melhores do desafio, com mais de 30 equipes.</span>
+              <span lang="en">The models feed Power BI dashboards. The project placed in the top 6 of a challenge with 30+ teams.</span>
+            </p>
+          </div>
+        </div>
+        <div class="case-foot">
+          <div class="tags"><span class="tag">Python</span><span class="tag">Oracle SQL</span><span class="tag">Star schema</span><span class="tag">ML</span><span class="tag">Power BI</span></div>
+          <a class="repo" href="https://github.com/leonardo-lacerda-data/nuclea_fidics" target="_blank" rel="noopener"><span lang="pt">Repositório da equipe →</span><span lang="en">Team repository →</span></a>
+        </div>
+      </article>
+
+      <!-- Lending Club -->
+      <article class="case">
+        <div class="case-top">
+          <h3><span lang="pt">Análise preditiva de inadimplência</span><span lang="en">Credit default prediction</span></h3>
+          <span class="badge">Lending Club · EBAC + Semantix</span>
+        </div>
+        <p class="ctx">
+          <span lang="pt">Motor de decisão de crédito em PySpark · CRISP-DM</span>
+          <span lang="en">Credit decision engine in PySpark · CRISP-DM</span>
+        </p>
+        <div class="case-grid">
+          <div>
+            <h4><span lang="pt">Problema</span><span lang="en">Problem</span></h4>
+            <p>
+              <span lang="pt">Prever quais empréstimos vão entrar em inadimplência, numa base grande demais para pandas.</span>
+              <span lang="en">Predict which loans will default, on a dataset too large for pandas.</span>
+            </p>
+          </div>
+          <div>
+            <h4><span lang="pt">O que fiz</span><span lang="en">What I built</span></h4>
+            <ul lang="pt">
+              <li>Limpeza e engenharia de atributos em mais de 2,2 milhões de empréstimos</li>
+              <li>Gradient-Boosted Trees com classes balanceadas para priorizar o risco</li>
+              <li>Painel no Looker Studio</li>
+            </ul>
+            <ul lang="en">
+              <li>Cleaning and feature engineering on 2.2M+ loans</li>
+              <li>Gradient-Boosted Trees with balanced classes to prioritize risk</li>
+              <li>Looker Studio dashboard</li>
+            </ul>
+          </div>
+          <div>
+            <h4><span lang="pt">Resultado</span><span lang="en">Outcome</span></h4>
+            <p>
+              <span lang="pt">AUC de 0,717. A variável de comprometimento de renda que criei (payment_inc_ratio) ficou entre os principais preditores.</span>
+              <span lang="en">AUC of 0.717. The payment-to-income feature I created (payment_inc_ratio) was among the strongest predictors.</span>
+            </p>
+          </div>
+        </div>
+        <div class="case-foot">
+          <div class="tags"><span class="tag">PySpark</span><span class="tag">MLlib</span><span class="tag">GBT</span><span class="tag">Looker Studio</span></div>
+          <a class="repo" href="https://github.com/freixopedro23/analise-preditiva-inadimplencia-lending-club" target="_blank" rel="noopener"><span lang="pt">Ver repositório →</span><span lang="en">View repository →</span></a>
+        </div>
+      </article>
+
+      <div class="more">
+        <article class="card">
+          <h3>GreenRoute Agro</h3>
+          <p>
+            <span lang="pt">Global Solution FIAP 2026.1, melhor projeto da turma. Fiz o notebook de análise com dados climáticos do INMET de Sorriso (MT).</span>
+            <span lang="en">FIAP Global Solution 2026.1, best project in the class. I built the analysis notebook with INMET weather data for Sorriso (MT).</span>
+          </p>
+          <a class="repo" href="https://github.com/freixopedro23/greenroute-agro" target="_blank" rel="noopener"><span lang="pt">Ver repositório →</span><span lang="en">View repository →</span></a>
+        </article>
+        <article class="card">
+          <h3><span lang="pt">Mais no GitHub</span><span lang="en">More on GitHub</span></h3>
+          <p>
+            <span lang="pt">Outros projetos de estudo, como um recomendador de jogos em Streamlit e um dashboard de e-commerce com Dash e Plotly.</span>
+            <span lang="en">Other study projects, such as a game recommender in Streamlit and an e-commerce dashboard with Dash and Plotly.</span>
+          </p>
+          <a class="repo" href="https://github.com/freixopedro23" target="_blank" rel="noopener">github.com/freixopedro23 →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">02</span>
+        <h2><span lang="pt">Sobre</span><span lang="en">About</span></h2>
+      </div>
+      <div class="about">
+        <div>
+          <p lang="pt">Comecei atendendo clientes em depósitos e saques, passei a supervisionar o processamento de pagamentos e hoje lidero um time de Payments &amp; KYC. Nesse caminho, os dados viraram parte da rotina: taxa de aprovação das transações, produtividade e taxa de erro do time, SLAs e sinais de uso indevido de contas.</p>
+          <p lang="en">I started out handling customer deposits and withdrawals, moved on to supervising payment processing and now lead a Payments &amp; KYC team. Along the way, data became part of the routine: transaction approval rates, team productivity and error rates, SLAs and signs of account misuse.</p>
+          <p lang="pt">Sou formado em Engenharia de Controle e Automação e curso o Tecnólogo em Data Science na FIAP. Meus projetos usam dados públicos ou sintéticos: nada de dados de empresas onde trabalho.</p>
+          <p lang="en">I hold a degree in Control and Automation Engineering and I'm studying Data Science at FIAP. My projects use public or synthetic data, never data from employers.</p>
+          <ul class="edu">
+            <li><span lang="pt">Tecnólogo em Data Science</span><span lang="en">Technologist Degree in Data Science</span><span>FIAP · 2025 – 2027</span></li>
+            <li><span lang="pt">Profissão: Analista de Dados</span><span lang="en">Data Analyst Professional Program</span><span>EBAC · 2025 – 2026</span></li>
+            <li><span lang="pt">Bacharelado em Engenharia de Controle e Automação</span><span lang="en">B.Eng. in Control and Automation Engineering</span><span>IFF · 2013 – 2019</span></li>
+          </ul>
+        </div>
+        <div class="skills">
+          <div>
+            <h4><span lang="pt">Dados e BI</span><span lang="en">Data &amp; BI</span></h4>
+            <p>SQL (PostgreSQL, Oracle), PL/SQL, Power BI, Looker Studio, <span lang="pt">modelagem dimensional</span><span lang="en">dimensional modeling</span></p>
+          </div>
+          <div>
+            <h4>Python</h4>
+            <p>pandas, NumPy, PySpark, scikit-learn, Matplotlib, Seaborn, Streamlit</p>
+          </div>
+          <div>
+            <h4><span lang="pt">Análise</span><span lang="en">Analytics</span></h4>
+            <p><span lang="pt">Estatística e testes de hipótese, machine learning (classificação e clustering)</span><span lang="en">Statistics and hypothesis testing, machine learning (classification and clustering)</span></p>
+          </div>
+          <div>
+            <h4><span lang="pt">Domínio</span><span lang="en">Domain</span></h4>
+            <p><span lang="pt">Processamento de pagamentos, conciliação, KYC, prevenção a fraude, gestão de SLAs</span><span lang="en">Payment processing, reconciliation, KYC, fraud prevention, SLA management</span></p>
+          </div>
+          <div>
+            <h4><span lang="pt">Ferramentas</span><span lang="en">Tools</span></h4>
+            <p>Git, GitHub, Jira (Kanban), Excel, Google Sheets</p>
+          </div>
+          <div>
+            <h4><span lang="pt">Idiomas</span><span lang="en">Languages</span></h4>
+            <p><span lang="pt">Português nativo, inglês fluente (C2), espanhol intermediário</span><span lang="en">Portuguese (native), English (C2), Spanish (intermediate)</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">03</span>
+        <h2><span lang="pt">Contato</span><span lang="en">Contact</span></h2>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:freixopedro23@gmail.com">freixopedro23@gmail.com</a>
+        <a href="https://www.linkedin.com/in/pedro-freixo-71b7ab212" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/freixopedro23" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Pedro Freixo · São Paulo, SP</div>
+</footer>
+
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('.lang-toggle button');
+    function setLang(lang) {
+      document.body.classList.remove('lang-pt', 'lang-en');
+      document.body.classList.add('lang-' + lang);
+      document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
+      buttons.forEach(function (b) {
+        b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
+      });
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+    }
+    // ordem: ?lang=en no link > escolha salva > português
+    var lang = 'pt';
+    var param = new URLSearchParams(location.search).get('lang');
+    if (param === 'en' || param === 'pt') {
+      lang = param;
+    } else {
+      try { var saved = localStorage.getItem('lang'); if (saved === 'en' || saved === 'pt') lang = saved; } catch (e) {}
+    }
+    setLang(lang);
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.dataset.lang); });
+    });
+  })();
+</script>
+</body>
+</html>
